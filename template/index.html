@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}}</title>
+<meta name="description" content="{{ABOUT}}">
+<meta property="og:title" content="{{NAME}}"><meta property="og:description" content="{{ABOUT}}"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2301c'/%3E%3Cellipse cx='16' cy='9' rx='4.5' ry='6' fill='%23fff'/%3E%3Cellipse cx='16' cy='23' rx='4.5' ry='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#171110);--ink:light-dark(#1d1311,#f4ecea);--mute:light-dark(#6b5a56,#b8a7a2);--line:light-dark(#e3d8d5,#40312d);--tint:light-dark(#fbeeeb,#251917);--red:light-dark(#b52a18,#ff8a73);--field:light-dark(#c2301c,#7a1b10);--deep:light-dark(#3f0a04,#2a0602)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,40px)}
+a{color:var(--red)}img{max-width:100%}
+.in{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+button,.btn{font:500 16px/1.2 "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.go{background:var(--field);border-color:var(--field);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:9px 12px;width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mute{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--field);color:#fff}
+.top .in{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;min-height:60px}
+.top a{color:#fff;text-decoration:none;padding-block:10px;font-weight:500}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .who{font:600 18px/1.2 "STIX Two Text",Georgia,serif;margin-right:auto}
+.top :focus-visible,.hero :focus-visible{outline-color:#fff}
+.home .who{visibility:hidden}
+.hero{background:var(--field);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-bottom:28px}
+.hero h1{font-size:clamp(38px,5.6vw,52px);line-height:1.03}
+.hero p{max-width:46ch;margin:18px 0 0;font-size:17px;white-space:pre-line}
+.hero ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 20px;margin:16px 0 0;padding:0}
+.hero li a{color:#fff;display:inline-block;padding-block:10px;text-underline-offset:4px}
+.hero figure{margin:0}
+#orb{display:block;width:100%;height:clamp(300px,42vw,460px)}
+.hero figcaption{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.4;margin-top:4px}
+.hero select{width:auto;flex:none;background:var(--deep);color:#fff;border-color:transparent}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr);gap:12px}.hero figure{order:-1}#orb{height:270px}}
+</style>
+<header class="top"><div class="in"><a class="who" href="#home" id="who">{{NAME}}</a><a href="#files">Files</a><a href="#blog">Blog</a></div></header>
+
+<main>
+<div id="vHome">
+<section class="hero"><div class="in">
+<div><h1 id="pName">{{NAME}}</h1>
+<p id="pAbout">{{ABOUT}}</p>
+<ul id="pLinks"></ul></div>
+<figure><canvas id="orb" role="img" aria-label="Dots sampled from the probability density of a hydrogen orbital"></canvas>
+<figcaption><select id="orbSel" aria-label="Hydrogen orbital"></select><span>Hydrogen, m = 0, vertical slice. Dots are drawn from |ψ|²; the two colours are the two signs of ψ.</span></figcaption></figure>
+</div></section>
+
+<style>
+.sec{padding-block:clamp(32px,5vw,60px)}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:12px}
+.tools select{width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{border-radius:99px;font-size:15px;padding-inline:15px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:28px 20px}
+@media(min-width:760px){.shelf{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}}
+.shelf>article>a{color:var(--ink);text-decoration:none;display:block}
+.cov{aspect-ratio:17/22;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px #0002,0 8px 18px -10px #0006;overflow:hidden;display:block;margin-bottom:12px;transition:transform .15s}
+a:hover>.cov{transform:translateY(-4px)}
+.cov img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cov b{display:grid;place-items:center;height:100%;background:var(--tint);color:var(--red);font:600 30px/1 "STIX Two Text",Georgia,serif}
+.shelf h3{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.shelf p{margin:4px 0 0}
+.say{grid-column:1/-1;margin:0;padding:34px 0;color:var(--mute)}
+</style>
+<section class="sec" id="sFiles"><div class="in">
+<div class="head"><h2>Files</h2></div>
+<div class="tools" id="tools"><input id="q" type="search" placeholder="Search files and posts" aria-label="Search files and posts"><select id="sort" aria-label="Sort files"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A to Z</option></select></div>
+<div class="chips" id="chips"></div>
+<div class="shelf" id="shelf"></div><noscript><ul>{{LISTING}}</ul></noscript>
+</div></section>
+
+<style>
+#sBlog{background:var(--tint)}
+.posts{display:grid}
+.posts article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding-block:24px;border-top:1px solid var(--line)}
+.posts h3{font-size:clamp(23px,2.6vw,28px);line-height:1.15}
+.posts h3 a{color:var(--ink);text-decoration:none}.posts h3 a:hover{color:var(--red)}
+.posts p{margin:8px 0 0;max-width:68ch}
+@media(max-width:640px){.posts article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="sBlog"><div class="in">
+<div class="head"><h2>Blog</h2></div>
+<div class="posts" id="posts"></div>
+</div></section>
+</div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.read h1{font-size:clamp(32px,4.4vw,46px);margin-bottom:8px;overflow-wrap:anywhere}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}
+.view{padding-block:24px 64px;min-height:70vh}
+#pg{width:76px;height:44px;min-height:44px}
+.pages{background:var(--tint);border:1px solid var(--line);padding:14px;overflow:auto;max-height:88vh}
+.pages div{margin:0 auto 14px;background:#fff;box-shadow:0 1px 5px #0003}
+.pages canvas{display:block;width:100%;height:100%}
+.body>img,.body>video{display:block;max-width:100%;margin-inline:auto}
+.md{font:19px/1.6 "STIX Two Text",Georgia,serif;max-width:70ch;overflow-wrap:break-word}
+.md h1,.md h2,.md h3{margin:1.4em 0 .4em;font-size:28px}.md h3{font-size:22px}
+.md pre{overflow-x:auto;background:var(--tint);padding:14px;font-size:15px;line-height:1.5}
+.md code{font-size:.85em;overflow-wrap:anywhere}.md pre code{font-size:1em;overflow-wrap:normal}
+.md blockquote{margin-inline:0;padding-left:20px;font-style:italic;color:var(--mute)}
+.md .eq{display:block;overflow-x:auto;overflow-y:hidden;padding-block:4px}
+.md table{display:block;overflow-x:auto;border-collapse:collapse}.md td,.md th{border:1px solid var(--line);padding:6px 12px}
+pre.raw{overflow:auto;background:var(--tint);padding:16px;font-size:14px;max-height:80vh}
+</style>
+<div id="vRead" class="view read" hidden><div class="in">
+<h1 id="rTitle"></h1><p class="mute" id="rMeta"></p><p id="rNote"></p>
+<div class="bar" id="rBar"></div>
+<div class="body" id="rBody"></div>
+</div></div>
+
+</main>
+
+<style>
+.foot{background:var(--field);color:#fff;padding-block:26px}
+.foot .in{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.err{color:var(--red);font-weight:500}
+</style>
+<footer class="foot"><div class="in"><span id="fName">{{NAME}}</span><span>{{PLACE}}</span></div></footer>
+
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const {profile:P0,files,posts}=JSON.parse($('data').textContent);
+let cat='',shown='';
+const MB=1048576;
+const size=b=>b>=MB?(b/MB).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const day=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d||1).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}):''};
+/* libraries, fetched only when needed */
+const libs={};
+const lib=u=>libs[u]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];no(new Error('A page component could not load. Check your connection.'))};document.head.append(s)});
+const PJ='vendor/pdfjs/';
+async function pdf(data){await lib(PJ+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';return pdfjsLib.getDocument({data,isEvalSupported:false}).promise}
+const KX='vendor/katex/';
+async function mdLibs(){if(!$('kxcss')){const l=document.createElement('link');l.id='kxcss';l.rel='stylesheet';l.href=KX+'katex.min.css';document.head.append(l)}
+ await Promise.all([lib(KX+'katex.min.js'),lib('vendor/marked.min.js'),lib('vendor/purify.min.js')])}
+async function md(el,text){
+ try{await mdLibs()}catch(e){el.textContent=text;return}
+ const eq=[];
+ const src=text.replace(/(```[\s\S]*?```|`[^`\n]*`)|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|(\\begin\{(equation|align|gather)\*?\}[\s\S]+?\\end\{\5\*?\})|\\\(([\s\S]+?)\\\)|\$(?!\s)((?:\\.|[^$\\\n])+)\$(?!\d)/g,
+  (m,code,a,b,c,_,d,e)=>{if(code)return m;eq.push([a||b||c||d||e,!!(a||b||c)]);return 'MATHx'+(eq.length-1)+'xHTAM'});
+ el.innerHTML=DOMPurify.sanitize(marked.parse(src),{FORBID_TAGS:['style','form','button','textarea','select','iframe'],FORBID_ATTR:['style','bgcolor','color','id','name']});
+ for(const a of el.querySelectorAll('a')){a.target='_blank';a.rel='noopener'}
+ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())if(w.currentNode.data.includes('MATHx'))ns.push(w.currentNode);
+ for(const n of ns){const f=document.createDocumentFragment();n.data.split(/MATHx(\d+)xHTAM/).forEach((t,i)=>{
+  if(i%2===0){f.append(t);return}const s=document.createElement('span'),[tex,big]=eq[+t]||['',false];if(big)s.className='eq';
+  try{katex.render(tex,s,{displayMode:big,throwOnError:false})}catch{s.textContent=tex}f.append(s)});n.replaceWith(f)}
+}
+const plain=t=>t.replace(/```[\s\S]*?```/g,' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\begin\{[\s\S]+?\\end\{\w+\*?\}/g,' … ').replace(/\$(?!\s)(?:\\.|[^$\\\n])+\$|\\\([\s\S]+?\\\)/g,'…').replace(/^#+\s*/gm,'').replace(/[*_`>]/g,'').replace(/\s+/g,' ').trim();
+
+/* home */
+$('pLinks').innerHTML=(P0.links||[]).filter(l=>/^(https?:\/\/|mailto:)/.test(l.url)).map(l=>`<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`).join('');
+const ext=f=>(/\.([a-z0-9]+)$/i.exec(f.file||'')?.[1]||'file').toUpperCase();
+const meta=f=>[f.cat,day(f.date),f.pages&&f.pages+(f.pages>1?' pages':' page')].filter(Boolean).map(esc).join(' · ');
+function home(){
+ const q=$('q').value.trim().toLowerCase(),hit=(...t)=>!q||t.join(' ').toLowerCase().includes(q);
+ const cats=[...new Set(files.map(f=>f.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ $('chips').hidden=!cats.length;$('tools').hidden=!files.length&&!posts.length;
+ const focus=document.activeElement?.dataset?.cat;
+ $('chips').innerHTML=['',...cats].map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c||'All')} ${c?files.filter(f=>f.cat===c).length:files.length}</button>`).join('');
+ if(focus!=null)[...$('chips').children].find(b=>b.dataset.cat===focus)?.focus();
+ const so=$('sort').value;
+ const list=files.filter(f=>(!cat||f.cat===cat)&&hit(f.title,f.cat,f.note,f.file)).sort((a,b)=>so==='az'?a.title.localeCompare(b.title):(so==='old'?1:-1)*a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
+ $('shelf').innerHTML=list.map(f=>`<article><a href="#f-${f.id}"><span class="cov">${f.thumb?`<img src="${esc(f.thumb)}" alt="" loading="lazy">`:`<b>${esc(ext(f))}</b>`}</span><h3>${esc(f.title)}</h3></a><p class="mute">${meta(f)}</p></article>`).join('')||`<p class="say">${files.length?'No files match.':'No files yet.'}</p>`;
+ const pl=posts.filter(p=>hit(p.title,p.text)).sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
+ $('posts').innerHTML=pl.map(p=>{const t=plain(p.text);return `<article><span class="mute">${esc(day(p.date))}</span><div><h3><a href="#p-${p.id}">${esc(p.title)}</a></h3><p>${esc(t.length>220?t.slice(0,220).replace(/\s\S*$/,'')+'…':t)}</p></div></article>`}).join('')||`<p class="say">${posts.length?'No posts match.':'No posts yet.'}</p>`;
+}
+
+/* reading a file or a post */
+let seer=null,doc=null,turn=0;
+function clearRead(){turn++;seer?.disconnect();seer=null;doc?.destroy();doc=null;$('rBody').innerHTML='';$('rBar').innerHTML=''}
+async function bytes(f,tell){const r=await fetch(f.url);if(!r.ok)throw new Error('This file could not be opened.');
+ if(!r.body)return new Uint8Array(await r.arrayBuffer());
+ const rd=r.body.getReader(),cs=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;cs.push(value);n+=value.length;tell(n)}
+ const o=new Uint8Array(n);let p=0;for(const c of cs){o.set(c,p);p+=c.length}return o}
+async function openFile(f){
+ clearRead();const me=turn,isPdf=f.kind==='pdf',B=$('rBody');
+ $('rTitle').textContent=f.title;$('rMeta').innerHTML=meta(f)+' · '+size(f.size||0);$('rNote').textContent=f.note||'';
+ $('rBar').innerHTML=(isPdf?`<label class="chk">Page <input id="pg" inputmode="numeric" value="1" aria-label="Page number"> <span id="pgN"></span></label><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button>`:'')
+  +`<a class="btn" href="${esc(f.url)}" download>Download</a><a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">Open in new tab</a>`;
+ try{
+  if(f.kind==='image'){B.innerHTML=`<img src="${esc(f.url)}" alt="${esc(f.title)}">`;return}
+  if(f.kind==='video'){B.innerHTML=`<video src="${esc(f.url)}" controls playsinline></video>`;return}
+  if(f.kind==='other'){B.innerHTML='<p class="mute">This kind of file can\'t be shown here. Download it to open it.</p>';return}
+  B.innerHTML='<p class="mute" id="ld">Opening…</p>';
+  const d=await bytes(f,n=>{if(me===turn&&$('ld'))$('ld').textContent=`Opening, ${size(n)} of ${size(f.size||n)}`});
+  if(me!==turn)return;
+  if(!isPdf){const t=new TextDecoder().decode(d);if(f.kind==='md'){B.innerHTML='<div class="md"></div>';md(B.firstChild,t)}else{B.innerHTML='<pre class="raw"></pre>';B.firstChild.textContent=t}return}
+  const D=await pdf(d);if(me!==turn){D.destroy();return}doc=D;
+  const p1=await D.getPage(1),v=p1.getViewport({scale:1});let zoom=1;
+  B.innerHTML='<div class="pages" id="pgs" tabindex="0" aria-label="Pages"></div>';const P=$('pgs');
+  $('pgN').textContent='of '+D.numPages;
+  const fit=()=>{const w=(P.clientWidth-28)*zoom,max=900*zoom;for(const x of P.children){x.style.width=Math.min(w,max)+'px';x.style.aspectRatio=x.dataset.r}};
+  P.innerHTML=Array.from({length:D.numPages},(_,i)=>`<div data-n="${i+1}" data-r="${v.width}/${v.height}"></div>`).join('');fit();
+  const seen=new Set();
+  const draw=async x=>{if(x.dataset.on===String(zoom))return;x.dataset.on=zoom;const g=await D.getPage(+x.dataset.n);if(me!==turn||!seen.has(x)){x.dataset.on='';return}
+   const o=g.getViewport({scale:1});x.dataset.r=o.width+'/'+o.height;x.style.aspectRatio=x.dataset.r;
+   const s=Math.min(x.clientWidth*Math.min(devicePixelRatio||1,2.5),2600)/o.width,vp=g.getViewport({scale:s}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+   await g.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;if(me===turn&&seen.has(x))x.replaceChildren(c);else x.dataset.on=''};
+  seer=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){seen.add(e.target);draw(e.target).catch(()=>{e.target.dataset.on=''})}else{seen.delete(e.target);e.target.replaceChildren();e.target.dataset.on=''}}},{root:P,rootMargin:'700px 0px'});
+  for(const x of P.children)seer.observe(x);
+  const at=()=>{let n=1;for(const x of P.children){if(x.offsetTop-P.offsetTop<=P.scrollTop+P.clientHeight/3)n=+x.dataset.n;else break}return n};
+  P.onscroll=()=>{if(document.activeElement!==$('pg'))$('pg').value=at()};
+  const jump=n=>{const x=P.children[Math.max(1,Math.min(D.numPages,n||1))-1];P.scrollTop=x.offsetTop-P.offsetTop-14};
+  $('pg').onchange=e=>jump(parseInt(e.target.value,10));
+  const zz=k=>{const n=at();zoom=Math.max(.5,Math.min(3,zoom*k));fit();jump(n);for(const x of seen)draw(x).catch(()=>{})};
+  $('zi').onclick=()=>zz(1.25);$('zo').onclick=()=>zz(.8);
+ }catch(e){if(me===turn)B.innerHTML=`<p class="err">${esc(e?.message||'This file could not be opened.')} Try “Open in new tab”.</p>`}
+}
+function openPost(p){clearRead();$('rTitle').textContent=p.title;$('rMeta').textContent=day(p.date);$('rNote').textContent='';$('rBody').innerHTML='<div class="md"></div>';md($('rBody').firstChild,p.text)}
+
+/* moving around */
+function route(){
+ const h=location.hash.slice(1),m=/^([fp])-(.+)$/.exec(h),row=m&&(m[1]==='f'?files:posts).find(r=>r.id===m[2]);
+ $('vHome').hidden=!!m;$('vRead').hidden=!m;document.body.classList.toggle('home',!m);
+ document.title=(row?row.title+', ':'')+P0.name;
+ if(!m){if(shown){clearRead();shown=''}const s={files:'sFiles',blog:'sBlog'}[h];s?$(s).scrollIntoView():scrollTo(0,0);return}
+ if(shown===h)return;shown=h;scrollTo(0,0);
+ if(row){m[1]==='f'?openFile(row):openPost(row);return}
+ clearRead();$('rTitle').textContent='Not here';$('rMeta').textContent='This may have been moved or removed.';$('rNote').textContent='';
+}
+addEventListener('hashchange',route);
+$('chips').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t){cat=t.dataset.cat;home()}});
+$('q').oninput=home;$('sort').onchange=home;
+
+/* hydrogen orbital, m = 0: psi = rho^l e^(-rho/2) L(n-l-1, 2l+1)(rho) P_l(cos t), rho = 2r/n */
+const ORB=[['2p',2,1],['3p',3,1],['3d',3,2],['4d',4,2],['4f',4,3],['5f',5,3],['5g',5,4]];
+$('orbSel').innerHTML=ORB.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('');$('orbSel').value='3';
+function psi(n,l,r,c){const p=2*r/n,k=n-l-1,a=2*l+1;let L0=1,L1=1+a-p;let L=k?L1:1;for(let i=1;i<k;i++){L=((2*i+1+a-p)*L1-(i+a)*L0)/(i+1);L0=L1;L1=L}
+ let P0=1,P1=c,P=l?c:1;for(let i=1;i<l;i++){P=((2*i+1)*c*P1-i*P0)/(i+1);P0=P1;P1=P}return Math.pow(p,l)*Math.exp(-p/2)*L*P}
+function orbital(){const c=$('orb'),w=c.clientWidth,h=c.clientHeight;if(!w)return;const dpr=Math.min(devicePixelRatio||1,2),x=c.getContext('2d');c.width=w*dpr;c.height=h*dpr;x.scale(dpr,dpr);
+ const [,n,l]=ORB[+$('orbSel').value];let top=0,R=1;const end=n*n*4+10;
+ for(let r=.05;r<end;r+=.05)top=Math.max(top,psi(n,l,r,1)**2);
+ for(let r=.05;r<end;r+=.05)if(psi(n,l,r,1)**2>top*.006)R=r;
+ let s=7;const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const k=h/2/(R*1.04),W=w/2/k,H=h/2/k,want=w<420?5200:9000,dark=getComputedStyle(document.querySelector('.top')).backgroundColor;
+ x.fillStyle='#fff';const neg=[];let got=0;
+ for(let i=0;i<4e6&&got<want;i++){const a=(rnd()*2-1)*W,b=(rnd()*2-1)*H,r=Math.hypot(a,b);if(!r)continue;const v=psi(n,l,r,b/r);if(v*v<rnd()*top)continue;got++;const q=[w/2+a*k,h/2-b*k,.7+rnd()*.75];if(v<0){neg.push(q);continue}x.beginPath();x.arc(...q,0,7);x.fill()}
+ x.fillStyle=getComputedStyle($('orbSel')).backgroundColor;for(const q of neg){x.beginPath();x.arc(q[0],q[1],q[2]+.15,0,7);x.fill()}
+}
+$('orbSel').onchange=orbital;
+const orbRO=new ResizeObserver(orbital);orbRO.observe($('orb'));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',orbital);
+
+home();route();
+}
+</script>
+</body>
+</html>
