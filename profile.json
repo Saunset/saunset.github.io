@@ -1,13 +1,21 @@
 {
   "name": "Andrés Valenzuela Leyva",
   "tagline": "Master's student in physics, Universidad de Sonora",
-  "headline": "Physics notes from Sonora",
   "about": "I'm a master's student working on quantum systems. This is where I keep my notes, papers and write-ups.",
   "affiliation": "Universidad de Sonora, Hermosillo",
   "links": [
     {
+      "label": "DIFUS",
+      "url": "https://difus.unison.mx/"
+    },
+    {
+      "label": "DEFUS",
+      "url": "https://fisica.unison.mx/"
+    },
+    {
       "label": "GitHub",
       "url": "https://github.com/Saunset"
     }
-  ]
+  ],
+  "contact_key": ""
 }

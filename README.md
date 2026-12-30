@@ -39,7 +39,11 @@ Upload a wide photo named `banner.jpg` to the main folder of this repository, ov
 
 ## Change your name, intro or links
 
-Edit `profile.json`. `headline` is the big text over the picture and `tagline` is the line under your name. Links can start with `https://` or `mailto:`.
+Edit `profile.json`. `about` is the text over the picture and `tagline` is the line under your name. Links can start with `https://` or `mailto:`.
+
+## Contact form
+
+Messages go through [Web3Forms](https://web3forms.com), which emails them to you. Get a free access key there with the address that should receive the messages, and paste it as `contact_key` in `profile.json`. The key is made to be public and doesn't show your address. Without a key, the contact section is hidden. **Never write your email address in this repository**, because everything here is public.
 
 ## Things to know
 

@@ -183,12 +183,16 @@ def main():
     copy_folder("posts")
     prof = json.loads((ROOT / "profile.json").read_text("utf-8"))
     data = {"profile": prof, "files": build_files(), "posts": build_posts()}
+    key = str(prof.pop("contact_key", "") or "").strip()
+    if key and not re.fullmatch(r"[A-Za-z0-9-]{16,64}", key):
+        print("::warning::contact_key in profile.json is not a Web3Forms key (never put an email address there), so the contact form is off")
+        key = ""
     e = lambda s: html.escape(str(s or ""), quote=True)
     listing = "".join(f'<li><a href="{e(f["url"])}">{e(f["title"])}</a></li>' for f in data["files"])
     page = (ROOT / "template" / "index.html").read_text("utf-8")
     for key, value in {"{{NAME}}": e(prof["name"]), "{{ABOUT}}": e(prof.get("about")),
                        "{{PLACE}}": e(prof.get("affiliation")), "{{TAGLINE}}": e(prof.get("tagline")),
-                       "{{HEADLINE}}": e(prof.get("headline") or prof["name"]), "{{BANNER}}": build_banner(), "{{LISTING}}": listing,
+                       "{{BANNER}}": build_banner(), "{{CONTACT_KEY}}": e(key), "{{NO_CONTACT}}": "" if key else " hidden", "{{LISTING}}": listing,
                        "{{DATA}}": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items():
         page = page.replace(key, value)
     (OUT / "index.html").write_text(page, "utf-8")
