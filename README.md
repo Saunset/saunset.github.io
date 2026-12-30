@@ -35,7 +35,7 @@ Start one in a topic: [Physics](https://github.com/Saunset/saunset.github.io/new
 
 ## Change the picture at the top
 
-Upload a wide photo named `banner.jpg` to the main folder of this repository, over the old one. Any colours work: the site turns it grey and darkens it so the text and the hydrogen atom stay readable. The bottom of the photo always shows, and the sides are cut off on phones.
+Upload a wide photo named `banner.jpg` to the main folder of this repository, over the old one. Any colours work: the site turns it grey and darkens it so the text and the hydrogen atom stay readable. The bottom of the photo always shows, and the sides are cut off on phones. Then change `banner_credit` in `profile.json` to match the new photo, or set it to `null` if the photo is yours. The current photo's licence requires its credit.
 
 ## Change your name, intro or links
 

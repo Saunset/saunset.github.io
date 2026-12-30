@@ -120,6 +120,15 @@ def build_banner():
     return ""
 
 
+def credit(c):
+    """The photographer's credit at the bottom of the page, from banner_credit in profile.json."""
+    if not c or not c.get("text"):
+        return ""
+    e = lambda s: html.escape(str(s or ""), quote=True)
+    link = lambda t, u: f'<a href="{e(u)}">{e(t)}</a>' if str(u or "").startswith("https://") else e(t)
+    return "<small>" + link(c["text"], c.get("url")) + (", " + link(c["license"], c.get("license_url")) if c.get("license") else "") + "</small>"
+
+
 def build_files():
     rows = []
     for p in visible(ROOT / "files"):
@@ -192,7 +201,7 @@ def main():
     page = (ROOT / "template" / "index.html").read_text("utf-8")
     for key, value in {"{{NAME}}": e(prof["name"]), "{{ABOUT}}": e(prof.get("about")),
                        "{{PLACE}}": e(prof.get("affiliation")), "{{TAGLINE}}": e(prof.get("tagline")),
-                       "{{BANNER}}": build_banner(), "{{CONTACT_KEY}}": e(key), "{{NO_CONTACT}}": "" if key else " hidden", "{{LISTING}}": listing,
+                       "{{BANNER}}": build_banner(), "{{CREDIT}}": credit(prof.get("banner_credit")), "{{CONTACT_KEY}}": e(key), "{{NO_CONTACT}}": "" if key else " hidden", "{{LISTING}}": listing,
                        "{{DATA}}": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items():
         page = page.replace(key, value)
     (OUT / "index.html").write_text(page, "utf-8")

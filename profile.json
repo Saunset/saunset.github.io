@@ -17,5 +17,11 @@
       "url": "https://github.com/Saunset"
     }
   ],
-  "contact_key": ""
+  "contact_key": "",
+  "banner_credit": {
+    "text": "Photo of Cerro Tetakawi, San Carlos, by Metamario, cropped and in grey",
+    "url": "https://commons.wikimedia.org/wiki/File:Cerro_Tetakawi_Guaymas.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
 }
