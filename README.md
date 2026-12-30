@@ -4,10 +4,11 @@ The site rebuilds itself about a minute after every change on the `main` branch.
 
 ## Add a PDF
 
-1. Open the `files` folder, then a category folder such as `Notes`.
+1. Open the `files` folder, then a subject folder such as `Quantum mechanics`.
 2. Choose **Add file → Upload files**, drop your PDFs and press **Commit changes**.
 
-- The folder name is the category. To make a new category, choose **Add file → Create new file** and type `files/Thesis/.gitkeep`.
+- The folder name is the subject, and each subject gets its own shelf on the Files tab. Empty folders don't show. To make a new subject, choose **Add file → Create new file** and type `files/General relativity/.gitkeep`.
+- The home page shows the six newest finished files. To keep an unfinished file off it, put it in a folder called `In progress` inside the subject: `files/Quantum mechanics/In progress/notes.pdf`. It still appears on the Files tab, marked "In progress".
 - The file name is the title: `Quantum_strings.pdf` shows as "Quantum strings".
 - The date is the day you added the file. To set another, start the name with it: `2026-10-03 Quantum strings.pdf`.
 - For a description, add a text file with the same name and `.note.txt`: `Quantum_strings.note.txt`.
@@ -23,9 +24,11 @@ Create `posts/2026-12-29-particle-in-a-box.md`:
 
     $$E_n = \frac{n^2\pi^2\hbar^2}{2mL^2}$$
 
-    Link a file: [my notes](files/Notes/Quantum_strings.pdf)
+    Link a file: [my notes](files/Quantum%20mechanics/Quantum_strings.pdf)
 
-Put images in `posts` and show them with `![A plot](posts/plot.png)`. Use names without spaces in links.
+Put images in `posts` and show them with `![A plot](posts/plot.png)`. In links, write spaces as `%20`.
+
+The home page shows the three newest posts. A post in `posts/In progress` is left out of the site, but anyone can still read it in this repository.
 
 ## Change your name, intro or links
 

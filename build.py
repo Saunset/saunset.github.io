@@ -34,6 +34,11 @@ def name_parts(path):
     return stem.replace("_", " ").strip(), date
 
 
+def in_progress(folder):
+    """A folder with this name, at any depth, marks unfinished work."""
+    return re.sub(r"[\W_]+", " ", folder).strip().lower() in ("in progress", "en proceso", "en progreso")
+
+
 used = set()
 
 
@@ -63,7 +68,8 @@ def build_files():
         title, date = name_parts(p)
         note = p.with_name(p.stem + ".note.txt")
         row = {"id": slug(p), "title": title, "date": date, "kind": kind or "other",
-               "cat": rel.parts[1].replace("_", " ") if len(rel.parts) > 2 else "",
+               "cat": next((x.replace("_", " ") for x in rel.parts[1:-1] if not in_progress(x)), ""),
+               "wip": any(in_progress(x) for x in rel.parts[1:-1]),
                "note": note.read_text("utf-8", "replace").strip() if note.exists() else "",
                "file": p.name, "size": p.stat().st_size, "url": quote(rel.as_posix()), "thumb": "", "pages": 0}
         if kind == "pdf":
@@ -82,7 +88,7 @@ def build_files():
 def build_posts():
     rows = []
     for p in visible(ROOT / "posts"):
-        if p.suffix.lower() != ".md":
+        if p.suffix.lower() != ".md" or any(in_progress(x) for x in p.relative_to(ROOT).parts):
             continue
         title, date = name_parts(p)
         text = p.read_text("utf-8", "replace").lstrip("\ufeff").strip()

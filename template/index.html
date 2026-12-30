@@ -34,10 +34,13 @@ input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color
 .top{background:var(--field);color:#fff}
 .top .in{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;min-height:60px}
 .top a{color:#fff;text-decoration:none;padding-block:10px;font-weight:500}
+.top nav{display:flex;gap:6px}.top nav a{padding:10px 14px;min-height:60px;display:flex;align-items:center}
+.top nav [aria-current]{box-shadow:inset 0 -4px #fff}
 .top a:hover{text-decoration:underline;text-underline-offset:4px}
 .top .who{font:600 18px/1.2 "STIX Two Text",Georgia,serif;margin-right:auto}
 .top :focus-visible,.hero :focus-visible{outline-color:#fff}
 .home .who{visibility:hidden}
+@media(max-width:560px){.top .in{min-height:0}.home .who{display:none}.top .who{flex-basis:100%;padding-bottom:0}.top nav{margin-inline:-14px}.top nav a{min-height:50px}}
 .hero{background:var(--field);color:#fff;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-bottom:28px}
 .hero h1{font-size:clamp(38px,5.6vw,52px);line-height:1.03}
@@ -50,7 +53,7 @@ input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color
 .hero select{width:auto;flex:none;background:var(--deep);color:#fff;border-color:transparent}
 @media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr);gap:12px}.hero figure{order:-1}#orb{height:270px}}
 </style>
-<header class="top"><div class="in"><a class="who" href="#home" id="who">{{NAME}}</a><a href="#files">Files</a><a href="#blog">Blog</a></div></header>
+<header class="top"><div class="in"><a class="who" href="#home" id="who">{{NAME}}</a><nav aria-label="Main" id="nav"><a href="#home">Home</a><a href="#files">Files</a><a href="#blog">Blog</a></nav></div></header>
 
 <main>
 <div id="vHome">
@@ -70,6 +73,12 @@ input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .chips button{border-radius:99px;font-size:15px;padding-inline:15px}
 .chips [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grp{border-top:1px solid var(--line);padding-block:26px 34px;display:grid;gap:18px 32px}
+.grp h2{font-size:25px;line-height:1.15}.grp .mute{margin:6px 0 0}
+.grp button.o{margin-top:12px}
+@media(min-width:900px){.grp{grid-template-columns:210px minmax(0,1fr)}}
+.wip{color:var(--red);font-weight:600}
+.page{min-height:70vh}.page h1{font-size:clamp(34px,4.4vw,46px)}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:28px 20px}
 @media(min-width:760px){.shelf{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}}
 .shelf>article>a{color:var(--ink);text-decoration:none;display:block}
@@ -81,15 +90,13 @@ a:hover>.cov{transform:translateY(-4px)}
 .shelf p{margin:4px 0 0}
 .say{grid-column:1/-1;margin:0;padding:34px 0;color:var(--mute)}
 </style>
-<section class="sec" id="sFiles"><div class="in">
-<div class="head"><h2>Files</h2></div>
-<div class="tools" id="tools"><input id="q" type="search" placeholder="Search files and posts" aria-label="Search files and posts"><select id="sort" aria-label="Sort files"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A to Z</option></select></div>
-<div class="chips" id="chips"></div>
-<div class="shelf" id="shelf"></div><noscript><ul>{{LISTING}}</ul></noscript>
+<section class="sec"><div class="in">
+<div class="head"><h2>Recent files</h2><a href="#files">All files by subject</a></div>
+<div class="shelf" id="hFiles"></div>
 </div></section>
 
 <style>
-#sBlog{background:var(--tint)}
+.tint{background:var(--tint)}
 .posts{display:grid}
 .posts article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding-block:24px;border-top:1px solid var(--line)}
 .posts h3{font-size:clamp(23px,2.6vw,28px);line-height:1.15}
@@ -97,11 +104,25 @@ a:hover>.cov{transform:translateY(-4px)}
 .posts p{margin:8px 0 0;max-width:68ch}
 @media(max-width:640px){.posts article{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sec" id="sBlog"><div class="in">
-<div class="head"><h2>Blog</h2></div>
-<div class="posts" id="posts"></div>
+<section class="sec tint"><div class="in">
+<div class="head"><h2>Recent posts</h2><a href="#blog">All posts</a></div>
+<div class="posts" id="hPosts"></div>
 </div></section>
 </div>
+
+<div id="vFiles" class="page sec" hidden><div class="in">
+<div class="head"><h1>Files</h1></div>
+<div class="tools" id="tools"><input id="q" type="search" placeholder="Search files" aria-label="Search files"><select id="sort" aria-label="Sort files"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A to Z</option></select></div>
+<div class="chips" id="chips"></div>
+<div id="groups"></div>
+<noscript><ul>{{LISTING}}</ul></noscript>
+</div></div>
+
+<div id="vBlog" class="page sec" hidden><div class="in">
+<div class="head"><h1>Blog</h1></div>
+<div class="tools" id="tools2" style="grid-template-columns:minmax(0,1fr)"><input id="q2" type="search" placeholder="Search posts" aria-label="Search posts"></div>
+<div class="posts" id="posts"></div>
+</div></div>
 
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
@@ -172,19 +193,30 @@ const plain=t=>t.replace(/```[\s\S]*?```/g,' ').replace(/!?\[([^\]]*)\]\([^)]*\)
 /* home */
 $('pLinks').innerHTML=(P0.links||[]).filter(l=>/^(https?:\/\/|mailto:)/.test(l.url)).map(l=>`<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`).join('');
 const ext=f=>(/\.([a-z0-9]+)$/i.exec(f.file||'')?.[1]||'file').toUpperCase();
-const meta=f=>[f.cat,day(f.date),f.pages&&f.pages+(f.pages>1?' pages':' page')].filter(Boolean).map(esc).join(' · ');
+const meta=(f,shelf)=>[!shelf||!$('vHome').hidden?f.cat:'',day(f.date),f.pages&&f.pages+(f.pages>1?' pages':' page')].filter(Boolean).map(esc).join(' · ');
+const card=f=>`<article><a href="#f-${esc(f.id)}"><span class="cov">${f.thumb?`<img src="${esc(f.thumb)}" alt="" loading="lazy">`:`<b>${esc(ext(f))}</b>`}</span><h3>${esc(f.title)}</h3></a><p class="mute">${f.wip?'<span class="wip">In progress</span> · ':''}${meta(f,1)}</p></article>`;
+const postRow=p=>{const t=plain(p.text||'');return `<article><span class="mute">${esc(day(p.date))}</span><div><h3><a href="#p-${esc(p.id)}">${esc(p.title)}</a></h3><p>${esc(t.length>220?t.slice(0,220).replace(/\s\S*$/,'')+'…':t)}</p></div></article>`};
+const newest=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)||a.title.localeCompare(b.title);
+const NONE='No subject yet';
 function home(){
- const q=$('q').value.trim().toLowerCase(),hit=(...t)=>!q||t.join(' ').toLowerCase().includes(q);
- const cats=[...new Set(files.map(f=>f.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
- $('chips').hidden=!cats.length;$('tools').hidden=!files.length&&!posts.length;
+ const fs=files,ps=posts,say=t=>`<p class="say">${t}</p>`;
+ /* home: finished things only, newest first */
+ const done=fs.filter(f=>!f.wip&&!f.hide).sort(newest).slice(0,6),dp=ps.filter(p=>!p.hide).sort(newest).slice(0,3);
+ $('hFiles').innerHTML=done.map(card).join('')||say('No files yet.');
+ $('hPosts').innerHTML=dp.map(postRow).join('')||say('No posts yet.');
+ /* files, one shelf per subject */
+ const q=$('q').value.trim().toLowerCase(),count={};for(const f of fs){const c=f.cat||NONE;count[c]=(count[c]||0)+1}
+ const subs=Object.keys(count).sort((a,b)=>(a===NONE)-(b===NONE)||a.localeCompare(b));
+ if(cat&&!count[cat])cat='';
+ $('chips').hidden=subs.length<2;$('tools').hidden=!fs.length;$('tools2').hidden=!ps.length;
  const focus=document.activeElement?.dataset?.cat;
- $('chips').innerHTML=['',...cats].map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c||'All')} ${c?files.filter(f=>f.cat===c).length:files.length}</button>`).join('');
+ $('chips').innerHTML=['',...subs].map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c||'All subjects')} ${c?count[c]:fs.length}</button>`).join('');
  if(focus!=null)[...$('chips').children].find(b=>b.dataset.cat===focus)?.focus();
- const so=$('sort').value;
- const list=files.filter(f=>(!cat||f.cat===cat)&&hit(f.title,f.cat,f.note,f.file)).sort((a,b)=>so==='az'?a.title.localeCompare(b.title):(so==='old'?1:-1)*a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
- $('shelf').innerHTML=list.map(f=>`<article><a href="#f-${f.id}"><span class="cov">${f.thumb?`<img src="${esc(f.thumb)}" alt="" loading="lazy">`:`<b>${esc(ext(f))}</b>`}</span><h3>${esc(f.title)}</h3></a><p class="mute">${meta(f)}</p></article>`).join('')||`<p class="say">${files.length?'No files match.':'No files yet.'}</p>`;
- const pl=posts.filter(p=>hit(p.title,p.text)).sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
- $('posts').innerHTML=pl.map(p=>{const t=plain(p.text);return `<article><span class="mute">${esc(day(p.date))}</span><div><h3><a href="#p-${p.id}">${esc(p.title)}</a></h3><p>${esc(t.length>220?t.slice(0,220).replace(/\s\S*$/,'')+'…':t)}</p></div></article>`}).join('')||`<p class="say">${posts.length?'No posts match.':'No posts yet.'}</p>`;
+ const so=$('sort').value,order=so==='az'?(a,b)=>a.title.localeCompare(b.title):so==='old'?(a,b)=>newest(b,a):newest;
+ const hit=f=>!q||[f.title,f.cat,f.note,f.file].join(' ').toLowerCase().includes(q);
+ $('groups').innerHTML=subs.filter(c=>!cat||c===cat).map(c=>{const l=fs.filter(f=>(f.cat||NONE)===c&&hit(f)).sort(order);return l.length?`<section class="grp"><div><h2>${esc(c)}</h2><p class="mute">${l.length} ${l.length>1?'files':'file'}</p></div><div class="shelf">${l.map(card).join('')}</div></section>`:''}).join('')||say(fs.length?'No files match.':'No files yet.');
+ const q2=$('q2').value.trim().toLowerCase();
+ $('posts').innerHTML=ps.filter(p=>!q2||(p.title+' '+p.text).toLowerCase().includes(q2)).sort(newest).map(postRow).join('')||say(ps.length?'No posts match.':'No posts yet.');
 }
 
 /* reading a file or a post */
@@ -196,7 +228,7 @@ async function bytes(f,tell){const r=await fetch(f.url);if(!r.ok)throw new Error
  const o=new Uint8Array(n);let p=0;for(const c of cs){o.set(c,p);p+=c.length}return o}
 async function openFile(f){
  clearRead();const me=turn,isPdf=f.kind==='pdf',B=$('rBody');
- $('rTitle').textContent=f.title;$('rMeta').innerHTML=meta(f)+' · '+size(f.size||0);$('rNote').textContent=f.note||'';
+ $('rTitle').textContent=f.title;$('rMeta').innerHTML=(f.wip?'<span class="wip">In progress</span> · ':'')+meta(f)+' · '+size(f.size||0);$('rNote').textContent=f.note||'';
  $('rBar').innerHTML=(isPdf?`<label class="chk">Page <input id="pg" inputmode="numeric" value="1" aria-label="Page number"> <span id="pgN"></span></label><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button>`:'')
   +`<a class="btn" href="${esc(f.url)}" download>Download</a><a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">Open in new tab</a>`;
  try{
@@ -233,16 +265,20 @@ function openPost(p){clearRead();$('rTitle').textContent=p.title;$('rMeta').text
 /* moving around */
 function route(){
  const h=location.hash.slice(1),m=/^([fp])-(.+)$/.exec(h),row=m&&(m[1]==='f'?files:posts).find(r=>r.id===m[2]);
- $('vHome').hidden=!!m;$('vRead').hidden=!m;document.body.classList.toggle('home',!m);
- document.title=(row?row.title+', ':'')+P0.name;
- if(!m){if(shown){clearRead();shown=''}const s={files:'sFiles',blog:'sBlog'}[h];s?$(s).scrollIntoView():scrollTo(0,0);return}
- if(shown===h)return;shown=h;scrollTo(0,0);
+ const view=m?'Read':h==='files'?'Files':h==='blog'?'Blog':'Home',tab=view==='Files'||m?.[1]==='f'?'files':view==='Home'?'home':'blog';
+ for(const v of['Home','Files','Blog','Read'])$('v'+v).hidden=v!==view;
+ for(const a of $('nav').children){const on=a.hash==='#'+tab;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+ document.body.classList.toggle('home',view==='Home');
+ document.title=(row?row.title+', ':view==='Files'||view==='Blog'?view+', ':'')+P0.name;
+ if(shown===h&&m)return;scrollTo(0,0);
+ if(!m){if(shown)clearRead();shown='';home();return}
+ shown=h;
  if(row){m[1]==='f'?openFile(row):openPost(row);return}
  clearRead();$('rTitle').textContent='Not here';$('rMeta').textContent='This may have been moved or removed.';$('rNote').textContent='';
 }
 addEventListener('hashchange',route);
 $('chips').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t){cat=t.dataset.cat;home()}});
-$('q').oninput=home;$('sort').onchange=home;
+$('q').oninput=home;$('sort').onchange=$('q2').oninput=home;
 
 /* hydrogen orbital, m = 0: psi = rho^l e^(-rho/2) L(n-l-1, 2l+1)(rho) P_l(cos t), rho = 2r/n */
 const ORB=[['2p',2,1],['3p',3,1],['3d',3,2],['4d',4,2],['4f',4,3],['5f',5,3],['5g',5,4]];
@@ -263,7 +299,7 @@ $('orbSel').onchange=orbital;
 const orbRO=new ResizeObserver(orbital);orbRO.observe($('orb'));
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',orbital);
 
-home();route();
+route();
 }
 </script>
 </body>
