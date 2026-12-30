@@ -33,9 +33,13 @@ Start one in a topic: [Physics](https://github.com/Saunset/saunset.github.io/new
 - JPG, PNG, WebP and iPhone HEIC all work.
 - The site's copy of a photo is made smaller, and its hidden data, such as where it was taken, is removed. **The original you upload here keeps that data and is public**, so turn off location before you upload. Videos aren't cleaned at all.
 
+## Change the picture at the top
+
+Upload a wide photo named `banner.jpg` to the main folder of this repository, over the old one. Any colours work: the site turns it grey and darkens it so the text and the hydrogen atom stay readable. The bottom of the photo always shows, and the sides are cut off on phones.
+
 ## Change your name, intro or links
 
-Edit `profile.json`. Links can start with `https://` or `mailto:`.
+Edit `profile.json`. `headline` is the big text over the picture and `tagline` is the line under your name. Links can start with `https://` or `mailto:`.
 
 ## Things to know
 

@@ -6,24 +6,23 @@
 <title>{{NAME}}</title>
 <meta name="description" content="{{ABOUT}}">
 <meta property="og:title" content="{{NAME}}"><meta property="og:description" content="{{ABOUT}}"><meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2301c'/%3E%3Cellipse cx='16' cy='9' rx='4.5' ry='6' fill='%23fff'/%3E%3Cellipse cx='16' cy='23' rx='4.5' ry='6' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2326343c'/%3E%3Cellipse cx='16' cy='9' rx='4.5' ry='6' fill='%23fff'/%3E%3Cellipse cx='16' cy='23' rx='4.5' ry='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#fff,#171110);--ink:light-dark(#1d1311,#f4ecea);--mute:light-dark(#6b5a56,#b8a7a2);--line:light-dark(#e3d8d5,#40312d);--tint:light-dark(#fbeeeb,#251917);--red:light-dark(#b52a18,#ff8a73);--field:light-dark(#c2301c,#7a1b10);--deep:light-dark(#3f0a04,#2a0602)}
+:root{color-scheme:light dark;--paper:light-dark(#fff,#121517);--ink:light-dark(#1d2428,#eef2f3);--mute:light-dark(#5b666c,#a5b0b5);--line:light-dark(#d9dfe2,#333c41);--tint:light-dark(#f2f5f6,#1b2023);--accent:light-dark(#0a6190,#7cc6ec);--foot:light-dark(#141719,#08090a)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
-h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,40px)}
-a{color:var(--red)}img{max-width:100%}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,32px)}
+a{color:var(--accent)}img{max-width:100%}
 .in{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
-button,.btn{font:500 16px/1.2 "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.go{background:var(--field);border-color:var(--field);color:#fff}
+button,.btn{font:500 16px/1.2 "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 button:disabled{opacity:.55;cursor:default}
-input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:9px 12px;width:100%}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{font:16px/1.4 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:9px 12px;width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .mute{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -31,34 +30,34 @@ input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color
 <body>
 
 <style>
-.top{background:var(--field);color:#fff}
-.top .in{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;min-height:60px}
-.top a{color:#fff;text-decoration:none;padding-block:10px;font-weight:500}
-.top nav{display:flex;gap:6px}.top nav a{padding:10px 14px;min-height:60px;display:flex;align-items:center}
-.top nav [aria-current]{box-shadow:inset 0 -4px #fff}
-.top a:hover{text-decoration:underline;text-underline-offset:4px}
-.top .who{font:600 18px/1.2 "STIX Two Text",Georgia,serif;margin-right:auto}
-.top :focus-visible,.hero :focus-visible{outline-color:#fff}
-.home .who{visibility:hidden}
-@media(max-width:560px){.top .in{min-height:0}.home .who{display:none}.top .who{flex-basis:100%;padding-bottom:0}.top nav{margin-inline:-14px}.top nav a{min-height:50px}}
-.hero{background:var(--field);color:#fff;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-bottom:28px}
-.hero h1{font-size:clamp(38px,5.6vw,52px);line-height:1.03}
-.hero p{max-width:46ch;margin:18px 0 0;font-size:17px;white-space:pre-line}
-.hero ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 20px;margin:16px 0 0;padding:0}
-.hero li a{color:#fff;display:inline-block;padding-block:10px;text-underline-offset:4px}
+.top .in{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding-block:20px}
+.top a{color:var(--ink);text-decoration:none}
+.who{font-size:clamp(25px,3vw,32px);font-weight:700;line-height:1.15}
+.who+p{margin:3px 0 0;color:var(--mute);font-size:16px;line-height:1.35}
+.top nav{display:flex;gap:4px;margin-inline:-12px}
+.top nav a{padding:10px 12px;min-height:44px;font-size:19px;font-weight:700;display:flex;align-items:center}
+.top nav a:hover,.top nav [aria-current]{color:var(--accent)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#3c4950;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;filter:grayscale(1);z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#25333bbd,#2c3c4590 55%,#33434d78)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:center;min-height:clamp(430px,46vw,570px);padding-block:28px 24px}
+.hero h1{font-size:clamp(36px,5vw,54px);line-height:1.06}
+.hero p{max-width:44ch;margin:18px 0 0;font-size:clamp(18px,1.7vw,21px);line-height:1.5;white-space:pre-line}
+.hero ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 22px;margin:14px 0 0;padding:0}
+.hero li a{color:#fff;font-weight:600;display:inline-block;padding-block:10px;text-underline-offset:4px}
+.hero :focus-visible{outline-color:#fff}
 .hero figure{margin:0}
-#orb{display:block;width:100%;height:clamp(300px,42vw,460px)}
-.hero figcaption{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.4;margin-top:4px}
-.hero select{width:auto;flex:none;background:var(--deep);color:#fff;border-color:transparent}
-@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr);gap:12px}.hero figure{order:-1}#orb{height:270px}}
+#orb{display:block;width:100%;height:clamp(280px,33vw,410px);color:#ff9c6b}
+.hero figcaption{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.4;margin-top:8px}
+.hero select{width:auto;flex:none;background:#141c21;color:#fff;border-color:#ffffff66}
+@media(max-width:700px){.top .in{padding-block:16px 8px}.hero .in{grid-template-columns:minmax(0,1fr);padding-block:34px 22px}#orb{height:280px}}
 </style>
-<header class="top"><div class="in"><a class="who" href="#home" id="who">{{NAME}}</a><nav aria-label="Main" id="nav"><a href="#home">Home</a><a href="#files">Files</a><a href="#blog">Blog</a></nav></div></header>
+<header class="top"><div class="in"><div><a class="who" href="#home" id="who">{{NAME}}</a><p>{{TAGLINE}}</p></div><nav aria-label="Main" id="nav"><a href="#home">Home</a><a href="#blog">Blog</a><a href="#files">Files</a></nav></div></header>
 
 <main>
 <div id="vHome">
-<section class="hero"><div class="in">
-<div><h1 id="pName">{{NAME}}</h1>
+<section class="hero">{{BANNER}}<div class="in">
+<div><h1>{{HEADLINE}}</h1>
 <p id="pAbout">{{ABOUT}}</p>
 <ul id="pLinks"></ul></div>
 <figure><canvas id="orb" role="img" aria-label="Dots sampled from the probability density of a hydrogen orbital"></canvas>
@@ -66,6 +65,11 @@ input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color
 </div></section>
 
 <style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3.4vw,44px)}
+.cols img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:16px}
+.cols h3{font-size:25px;line-height:1.18}.cols h3 a{color:var(--ink);text-decoration:none}.cols h3 a:hover{color:var(--accent)}
+.cols p{margin:12px 0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 .sec{padding-block:clamp(32px,5vw,60px)}
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:12px}
@@ -77,7 +81,7 @@ input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color
 .grp h2{font-size:25px;line-height:1.15}.grp .mute{margin:6px 0 0}
 .grp button.o{margin-top:12px}
 @media(min-width:900px){.grp{grid-template-columns:210px minmax(0,1fr)}}
-.wip{color:var(--red);font-weight:600}
+.wip{color:var(--accent);font-weight:600}
 .page{min-height:70vh}.page h1{font-size:clamp(34px,4.4vw,46px)}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:28px 20px}
 @media(min-width:760px){.shelf{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}}
@@ -85,12 +89,16 @@ input,select,textarea{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color
 .cov{aspect-ratio:17/22;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px #0002,0 8px 18px -10px #0006;overflow:hidden;display:block;margin-bottom:12px;transition:transform .15s}
 a:hover>.cov{transform:translateY(-4px)}
 .cov img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.cov b{display:grid;place-items:center;height:100%;background:var(--tint);color:var(--red);font:600 30px/1 "STIX Two Text",Georgia,serif}
+x0 30px/1 "Source Sans 3",system-ui,sans-serif}
 .shelf h3{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
 .shelf p{margin:4px 0 0}
 .say{grid-column:1/-1;margin:0;padding:34px 0;color:var(--mute)}
 </style>
-<section class="sec"><div class="in">
+<section class="sec" id="hBlog"><div class="in">
+<div class="head"><h2>Latest from the blog</h2><a href="#blog">All posts</a></div>
+<div class="cols" id="hPosts"></div>
+</div></section>
+<section class="sec tint"><div class="in">
 <div class="head"><h2>Recent files</h2><a href="#files">All files by subject</a></div>
 <div class="shelf" id="hFiles"></div>
 </div></section>
@@ -100,18 +108,15 @@ a:hover>.cov{transform:translateY(-4px)}
 .posts{display:grid}
 .posts article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding-block:24px;border-top:1px solid var(--line)}
 .posts h3{font-size:clamp(23px,2.6vw,28px);line-height:1.15}
-.posts h3 a{color:var(--ink);text-decoration:none}.posts h3 a:hover{color:var(--red)}
+.posts h3 a{color:var(--ink);text-decoration:none}.posts h3 a:hover{color:var(--accent)}
 .posts p{margin:8px 0 0;max-width:68ch}
 .posts .txt{display:grid;gap:18px 24px}.posts .pic{grid-template-columns:minmax(0,1fr) 190px;align-items:start}
 .posts .pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.topic{color:var(--red);font-weight:600}
+.topic{color:var(--accent);font-weight:600}
 @media(max-width:640px){.posts .pic{grid-template-columns:minmax(0,1fr) 112px}}
 @media(max-width:640px){.posts article{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sec tint"><div class="in">
-<div class="head"><h2>Recent posts</h2><a href="#blog">All posts</a></div>
-<div class="posts" id="hPosts"></div>
-</div></section>
+
 </div>
 
 <div id="vFiles" class="page sec" hidden><div class="in">
@@ -141,7 +146,7 @@ a:hover>.cov{transform:translateY(-4px)}
 .body>img,.body>video{display:block;max-width:100%;margin-inline:auto}
 .md{font:19px/1.6 "STIX Two Text",Georgia,serif;max-width:70ch;overflow-wrap:break-word}
 .md figure{margin:28px 0}.md img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;object-position:left}
-.md figcaption{font:15px/1.45 "Instrument Sans",system-ui,sans-serif;color:var(--mute);margin-top:8px}
+.md figcaption{font:15px/1.45 "Source Sans 3",system-ui,sans-serif;color:var(--mute);margin-top:8px}
 .md .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:28px 0}.md .gal figure{margin:0}.md .gal img{aspect-ratio:4/3;object-fit:cover}
 .md h1,.md h2,.md h3{margin:1.4em 0 .4em;font-size:28px}.md h3{font-size:22px}
 .md pre{overflow-x:auto;background:var(--tint);padding:14px;font-size:15px;line-height:1.5}
@@ -160,9 +165,9 @@ pre.raw{overflow:auto;background:var(--tint);padding:16px;font-size:14px;max-hei
 </main>
 
 <style>
-.foot{background:var(--field);color:#fff;padding-block:26px}
+.foot{background:var(--foot);color:#fff;padding-block:34px}.foot a{color:#fff}
 .foot .in{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
-.err{color:var(--red);font-weight:500}
+.err{color:var(--accent);font-weight:500}
 </style>
 <footer class="foot"><div class="in"><span id="fName">{{NAME}}</span><span>{{PLACE}}</span></div></footer>
 
@@ -207,6 +212,7 @@ const ext=f=>(/\.([a-z0-9]+)$/i.exec(f.file||'')?.[1]||'file').toUpperCase();
 const meta=(f,shelf)=>[!shelf||!$('vHome').hidden?f.cat:'',day(f.date),f.pages&&f.pages+(f.pages>1?' pages':' page')].filter(Boolean).map(esc).join(' · ');
 const card=f=>`<article><a href="#f-${esc(f.id)}"><span class="cov">${f.thumb?`<img src="${esc(f.thumb)}" alt="" loading="lazy">`:`<b>${esc(ext(f))}</b>`}</span><h3>${esc(f.title)}</h3></a><p class="mute">${f.wip?'<span class="wip">In progress</span> · ':''}${meta(f,1)}</p></article>`;
 const postRow=p=>{const t=plain(p.text||'');return `<article><span class="mute">${esc(day(p.date))}${p.topic?`<br><span class="topic">${esc(p.topic)}</span>`:''}</span><div class="txt${p.cover?' pic':''}"><div><h3><a href="#p-${esc(p.id)}">${esc(p.title)}</a></h3><p>${esc(t.length>220?t.slice(0,220).replace(/\s\S*$/,'')+'…':t)}</p></div>${p.cover?`<a href="#p-${esc(p.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>`:''}</div></article>`};
+const postCard=p=>{const t=plain(p.text||'');return `<article>${p.cover?`<a href="#p-${esc(p.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>`:''}<h3><a href="#p-${esc(p.id)}">${esc(p.title)}</a></h3><p>${esc(t.length>300?t.slice(0,300).replace(/\s\S*$/,'')+'…':t)}</p><span class="mute">${esc(day(p.date))}${p.topic?` · <span class="topic">${esc(p.topic)}</span>`:''}</span></article>`};
 const newest=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)||a.title.localeCompare(b.title);
 const NONE='No subject yet';
 function home(){
@@ -214,7 +220,7 @@ function home(){
  /* home: finished things only, newest first */
  const done=fs.filter(f=>!f.wip&&!f.hide).sort(newest).slice(0,6),dp=ps.filter(p=>!p.hide).sort(newest).slice(0,3);
  $('hFiles').innerHTML=done.map(card).join('')||say('No files yet.');
- $('hPosts').innerHTML=dp.map(postRow).join('')||say('No posts yet.');
+ $('hBlog').hidden=!dp.length;$('hPosts').innerHTML=dp.map(postCard).join('');
  /* files, one shelf per subject */
  const q=$('q').value.trim().toLowerCase(),count={};for(const f of fs){const c=f.cat||NONE;count[c]=(count[c]||0)+1}
  const subs=Object.keys(count).sort((a,b)=>(a===NONE)-(b===NONE)||a.localeCompare(b));
@@ -307,10 +313,10 @@ function orbital(){const c=$('orb'),w=c.clientWidth,h=c.clientHeight;if(!w)retur
  for(let r=.05;r<end;r+=.05)top=Math.max(top,psi(n,l,r,1)**2);
  for(let r=.05;r<end;r+=.05)if(psi(n,l,r,1)**2>top*.006)R=r;
  let s=7;const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const k=h/2/(R*1.04),W=w/2/k,H=h/2/k,want=w<420?5200:9000,dark=getComputedStyle(document.querySelector('.top')).backgroundColor;
+ const k=h/2/(R*1.04),W=w/2/k,H=h/2/k,want=w<420?5200:9000;
  x.fillStyle='#fff';const neg=[];let got=0;
  for(let i=0;i<4e6&&got<want;i++){const a=(rnd()*2-1)*W,b=(rnd()*2-1)*H,r=Math.hypot(a,b);if(!r)continue;const v=psi(n,l,r,b/r);if(v*v<rnd()*top)continue;got++;const q=[w/2+a*k,h/2-b*k,.7+rnd()*.75];if(v<0){neg.push(q);continue}x.beginPath();x.arc(...q,0,7);x.fill()}
- x.fillStyle=getComputedStyle($('orbSel')).backgroundColor;for(const q of neg){x.beginPath();x.arc(q[0],q[1],q[2]+.15,0,7);x.fill()}
+ x.fillStyle=getComputedStyle(c).color;for(const q of neg){x.beginPath();x.arc(q[0],q[1],q[2]+.15,0,7);x.fill()}
 }
 $('orbSel').onchange=orbital;
 const orbRO=new ResizeObserver(orbital);orbRO.observe($('orb'));

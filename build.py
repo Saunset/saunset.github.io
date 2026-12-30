@@ -73,13 +73,13 @@ def web_name(name):
     return re.sub(r"\.hei[cf]$", ".jpg", name, flags=re.I)
 
 
-def copy_photo(src, dst):
+def copy_photo(src, dst, widest=WIDEST):
     """Writes a smaller copy without the hidden data in photos (place, phone, time).
     A photo that can't be read is left out rather than copied with that data in it."""
     try:
         with Image.open(src) as im:
             im = ImageOps.exif_transpose(im)
-            im.thumbnail((WIDEST, WIDEST))
+            im.thumbnail((widest, widest))
             fmt = {".png": "PNG", ".webp": "WEBP"}.get(dst.suffix.lower(), "JPEG")
             if fmt == "JPEG":
                 im = im.convert("RGB")
@@ -108,6 +108,16 @@ def copy_folder(name):
             copy_photo(p, dst.with_name(web_name(dst.name)))
         else:
             shutil.copy2(p, dst)
+
+
+def build_banner():
+    """The picture behind the top of the home page: banner.jpg, or any other photo type."""
+    for p in sorted(ROOT.glob("banner.*")):
+        if p.suffix.lower() in PHOTOS:
+            copy_photo(p, OUT / web_name(p.name), 2400)
+            if (OUT / web_name(p.name)).exists():
+                return f'<img src="{quote(web_name(p.name))}" alt="">'
+    return ""
 
 
 def build_files():
@@ -177,7 +187,8 @@ def main():
     listing = "".join(f'<li><a href="{e(f["url"])}">{e(f["title"])}</a></li>' for f in data["files"])
     page = (ROOT / "template" / "index.html").read_text("utf-8")
     for key, value in {"{{NAME}}": e(prof["name"]), "{{ABOUT}}": e(prof.get("about")),
-                       "{{PLACE}}": e(prof.get("affiliation")), "{{LISTING}}": listing,
+                       "{{PLACE}}": e(prof.get("affiliation")), "{{TAGLINE}}": e(prof.get("tagline")),
+                       "{{HEADLINE}}": e(prof.get("headline") or prof["name"]), "{{BANNER}}": build_banner(), "{{LISTING}}": listing,
                        "{{DATA}}": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items():
         page = page.replace(key, value)
     (OUT / "index.html").write_text(page, "utf-8")
