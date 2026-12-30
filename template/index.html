@@ -102,6 +102,10 @@ a:hover>.cov{transform:translateY(-4px)}
 .posts h3{font-size:clamp(23px,2.6vw,28px);line-height:1.15}
 .posts h3 a{color:var(--ink);text-decoration:none}.posts h3 a:hover{color:var(--red)}
 .posts p{margin:8px 0 0;max-width:68ch}
+.posts .txt{display:grid;gap:18px 24px}.posts .pic{grid-template-columns:minmax(0,1fr) 190px;align-items:start}
+.posts .pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.topic{color:var(--red);font-weight:600}
+@media(max-width:640px){.posts .pic{grid-template-columns:minmax(0,1fr) 112px}}
 @media(max-width:640px){.posts article{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec tint"><div class="in">
@@ -121,6 +125,7 @@ a:hover>.cov{transform:translateY(-4px)}
 <div id="vBlog" class="page sec" hidden><div class="in">
 <div class="head"><h1>Blog</h1></div>
 <div class="tools" id="tools2" style="grid-template-columns:minmax(0,1fr)"><input id="q2" type="search" placeholder="Search posts" aria-label="Search posts"></div>
+<div class="chips" id="topics"></div>
 <div class="posts" id="posts"></div>
 </div></div>
 
@@ -135,6 +140,9 @@ a:hover>.cov{transform:translateY(-4px)}
 .pages canvas{display:block;width:100%;height:100%}
 .body>img,.body>video{display:block;max-width:100%;margin-inline:auto}
 .md{font:19px/1.6 "STIX Two Text",Georgia,serif;max-width:70ch;overflow-wrap:break-word}
+.md figure{margin:28px 0}.md img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;object-position:left}
+.md figcaption{font:15px/1.45 "Instrument Sans",system-ui,sans-serif;color:var(--mute);margin-top:8px}
+.md .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:28px 0}.md .gal figure{margin:0}.md .gal img{aspect-ratio:4/3;object-fit:cover}
 .md h1,.md h2,.md h3{margin:1.4em 0 .4em;font-size:28px}.md h3{font-size:22px}
 .md pre{overflow-x:auto;background:var(--tint);padding:14px;font-size:15px;line-height:1.5}
 .md code{font-size:.85em;overflow-wrap:anywhere}.md pre code{font-size:1em;overflow-wrap:normal}
@@ -164,7 +172,7 @@ pre.raw{overflow:auto;background:var(--tint);padding:16px;font-size:14px;max-hei
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const {profile:P0,files,posts}=JSON.parse($('data').textContent);
-let cat='',shown='';
+let cat='',topic='',shown='';
 const MB=1048576;
 const size=b=>b>=MB?(b/MB).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 const day=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d||1).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}):''};
@@ -176,26 +184,29 @@ async function pdf(data){await lib(PJ+'pdf.min.js');pdfjsLib.GlobalWorkerOptions
 const KX='vendor/katex/';
 async function mdLibs(){if(!$('kxcss')){const l=document.createElement('link');l.id='kxcss';l.rel='stylesheet';l.href=KX+'katex.min.css';document.head.append(l)}
  await Promise.all([lib(KX+'katex.min.js'),lib('vendor/marked.min.js'),lib('vendor/purify.min.js')])}
-async function md(el,text){
+async function md(el,text,dir=''){
  try{await mdLibs()}catch(e){el.textContent=text;return}
  const eq=[];
  const src=text.replace(/(```[\s\S]*?```|`[^`\n]*`)|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|(\\begin\{(equation|align|gather)\*?\}[\s\S]+?\\end\{\5\*?\})|\\\(([\s\S]+?)\\\)|\$(?!\s)((?:\\.|[^$\\\n])+)\$(?!\d)/g,
   (m,code,a,b,c,_,d,e)=>{if(code)return m;eq.push([a||b||c||d||e,!!(a||b||c)]);return 'MATHx'+(eq.length-1)+'xHTAM'});
  el.innerHTML=DOMPurify.sanitize(marked.parse(src),{FORBID_TAGS:['style','form','button','textarea','select','iframe'],FORBID_ATTR:['style','bgcolor','color','id','name']});
- for(const a of el.querySelectorAll('a')){a.target='_blank';a.rel='noopener'}
+ const near=u=>!u||/^([a-z][a-z0-9+.-]*:|\/|#|files\/|posts\/)/i.test(u)?u:dir+u;
+ for(const a of el.querySelectorAll('a')){a.setAttribute('href',near(a.getAttribute('href')));a.target='_blank';a.rel='noopener'}
+ for(const i of el.querySelectorAll('img')){i.setAttribute('src',near(i.getAttribute('src')));i.loading='lazy';const f=document.createElement('figure');i.replaceWith(f);f.append(i);if(i.alt){const c=document.createElement('figcaption');c.textContent=i.alt;f.append(c)}}
+ for(const p of el.querySelectorAll('p')){const fs=p.querySelectorAll(':scope>figure');if(!fs.length)continue;if(p.textContent.trim()===[...fs].map(f=>f.textContent).join('').trim()||fs.length===p.children.length-p.querySelectorAll(':scope>br').length&&![...p.childNodes].some(n=>n.nodeType===3&&n.data.trim())){if(fs.length>1){const g=document.createElement('div');g.className='gal';g.append(...fs);p.replaceWith(g)}else p.replaceWith(fs[0])}}
  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())if(w.currentNode.data.includes('MATHx'))ns.push(w.currentNode);
  for(const n of ns){const f=document.createDocumentFragment();n.data.split(/MATHx(\d+)xHTAM/).forEach((t,i)=>{
   if(i%2===0){f.append(t);return}const s=document.createElement('span'),[tex,big]=eq[+t]||['',false];if(big)s.className='eq';
   try{katex.render(tex,s,{displayMode:big,throwOnError:false})}catch{s.textContent=tex}f.append(s)});n.replaceWith(f)}
 }
-const plain=t=>t.replace(/```[\s\S]*?```/g,' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\begin\{[\s\S]+?\\end\{\w+\*?\}/g,' … ').replace(/\$(?!\s)(?:\\.|[^$\\\n])+\$|\\\([\s\S]+?\\\)/g,'…').replace(/^#+\s*/gm,'').replace(/[*_`>]/g,'').replace(/\s+/g,' ').trim();
+const plain=t=>t.replace(/```[\s\S]*?```/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\begin\{[\s\S]+?\\end\{\w+\*?\}/g,' … ').replace(/\$(?!\s)(?:\\.|[^$\\\n])+\$|\\\([\s\S]+?\\\)/g,'…').replace(/^#+\s*/gm,'').replace(/[*_`>]/g,'').replace(/\s+/g,' ').trim();
 
 /* home */
 $('pLinks').innerHTML=(P0.links||[]).filter(l=>/^(https?:\/\/|mailto:)/.test(l.url)).map(l=>`<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`).join('');
 const ext=f=>(/\.([a-z0-9]+)$/i.exec(f.file||'')?.[1]||'file').toUpperCase();
 const meta=(f,shelf)=>[!shelf||!$('vHome').hidden?f.cat:'',day(f.date),f.pages&&f.pages+(f.pages>1?' pages':' page')].filter(Boolean).map(esc).join(' · ');
 const card=f=>`<article><a href="#f-${esc(f.id)}"><span class="cov">${f.thumb?`<img src="${esc(f.thumb)}" alt="" loading="lazy">`:`<b>${esc(ext(f))}</b>`}</span><h3>${esc(f.title)}</h3></a><p class="mute">${f.wip?'<span class="wip">In progress</span> · ':''}${meta(f,1)}</p></article>`;
-const postRow=p=>{const t=plain(p.text||'');return `<article><span class="mute">${esc(day(p.date))}</span><div><h3><a href="#p-${esc(p.id)}">${esc(p.title)}</a></h3><p>${esc(t.length>220?t.slice(0,220).replace(/\s\S*$/,'')+'…':t)}</p></div></article>`};
+const postRow=p=>{const t=plain(p.text||'');return `<article><span class="mute">${esc(day(p.date))}${p.topic?`<br><span class="topic">${esc(p.topic)}</span>`:''}</span><div class="txt${p.cover?' pic':''}"><div><h3><a href="#p-${esc(p.id)}">${esc(p.title)}</a></h3><p>${esc(t.length>220?t.slice(0,220).replace(/\s\S*$/,'')+'…':t)}</p></div>${p.cover?`<a href="#p-${esc(p.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>`:''}</div></article>`};
 const newest=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)||a.title.localeCompare(b.title);
 const NONE='No subject yet';
 function home(){
@@ -216,7 +227,12 @@ function home(){
  const hit=f=>!q||[f.title,f.cat,f.note,f.file].join(' ').toLowerCase().includes(q);
  $('groups').innerHTML=subs.filter(c=>!cat||c===cat).map(c=>{const l=fs.filter(f=>(f.cat||NONE)===c&&hit(f)).sort(order);return l.length?`<section class="grp"><div><h2>${esc(c)}</h2><p class="mute">${l.length} ${l.length>1?'files':'file'}</p></div><div class="shelf">${l.map(card).join('')}</div></section>`:''}).join('')||say(fs.length?'No files match.':'No files yet.');
  const q2=$('q2').value.trim().toLowerCase();
- $('posts').innerHTML=ps.filter(p=>!q2||(p.title+' '+p.text).toLowerCase().includes(q2)).sort(newest).map(postRow).join('')||say(ps.length?'No posts match.':'No posts yet.');
+ const tc={};for(const p of ps)if(p.topic)tc[p.topic]=(tc[p.topic]||0)+1;
+ const ts=Object.keys(tc).sort((a,b)=>a.localeCompare(b)),tf=document.activeElement?.dataset?.topic;
+ $('topics').hidden=!ts.length;
+ $('topics').innerHTML=['',...ts].map(c=>`<button data-topic="${esc(c)}" aria-pressed="${c===topic}">${esc(c||'All posts')} ${c?tc[c]:ps.length}</button>`).join('');
+ if(tf!=null)[...$('topics').children].find(b=>b.dataset.topic===tf)?.focus();
+ $('posts').innerHTML=ps.filter(p=>(!topic||p.topic===topic)&&(!q2||(p.title+' '+p.text).toLowerCase().includes(q2))).sort(newest).map(postRow).join('')||say(ps.length?'No posts match.':'No posts yet.');
 }
 
 /* reading a file or a post */
@@ -260,7 +276,7 @@ async function openFile(f){
   $('zi').onclick=()=>zz(1.25);$('zo').onclick=()=>zz(.8);
  }catch(e){if(me===turn)B.innerHTML=`<p class="err">${esc(e?.message||'This file could not be opened.')} Try “Open in new tab”.</p>`}
 }
-function openPost(p){clearRead();$('rTitle').textContent=p.title;$('rMeta').textContent=day(p.date);$('rNote').textContent='';$('rBody').innerHTML='<div class="md"></div>';md($('rBody').firstChild,p.text)}
+function openPost(p){clearRead();$('rTitle').textContent=p.title;$('rMeta').innerHTML=(p.topic?`<span class="topic">${esc(p.topic)}</span> · `:'')+esc(day(p.date));$('rNote').textContent='';$('rBody').innerHTML='<div class="md"></div>';md($('rBody').firstChild,p.text,p.dir)}
 
 /* moving around */
 function route(){
@@ -277,6 +293,7 @@ function route(){
  clearRead();$('rTitle').textContent='Not here';$('rMeta').textContent='This may have been moved or removed.';$('rNote').textContent='';
 }
 addEventListener('hashchange',route);
+$('topics').addEventListener('click',e=>{const t=e.target.closest('[data-topic]');if(t){topic=t.dataset.topic;home()}});
 $('chips').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t){cat=t.dataset.cat;home()}});
 $('q').oninput=home;$('sort').onchange=$('q2').oninput=home;
 

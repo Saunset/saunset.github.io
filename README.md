@@ -16,19 +16,22 @@ The site rebuilds itself about a minute after every change on the `main` branch.
 
 ## Write a post
 
-Create `posts/2026-12-29-particle-in-a-box.md`:
+Start one in a topic: [Physics](https://github.com/Saunset/saunset.github.io/new/main/posts/Physics?filename=my-post.md&value=%23%20Title%20of%20the%20post%0A%0AWrite%20here.%0A%0A%21%5BCaption%20of%20the%20photo%5D%28photo.jpg%29%0A), [University](https://github.com/Saunset/saunset.github.io/new/main/posts/University?filename=my-post.md&value=%23%20Title%20of%20the%20post%0A%0AWrite%20here.%0A%0A%21%5BCaption%20of%20the%20photo%5D%28photo.jpg%29%0A) or [Personal](https://github.com/Saunset/saunset.github.io/new/main/posts/Personal?filename=my-post.md&value=%23%20Title%20of%20the%20post%0A%0AWrite%20here.%0A%0A%21%5BCaption%20of%20the%20photo%5D%28photo.jpg%29%0A). Change `my-post.md` to a name of your own, write, and press **Commit changes**.
 
-    # Particle in a box
+- The folder inside `posts` is the topic, and the Blog tab has a button for each. A new folder makes a new topic.
+- The first line, `# Title`, is the title. The date is the day you add the post, unless the name starts with one: `2026-12-29-my-post.md`.
+- Math goes between `$...$`, or `$$...$$` for its own line.
+- Link one of your files with `[my notes](files/Quantum%20mechanics/notes.pdf)`. In links, write spaces as `%20`.
+- The home page shows the three newest posts. A post in a folder called `In progress` is left out of the site, but anyone can still read it in this repository.
 
-    Inline math $E_n$ and display math:
+## Add photos to a post
 
-    $$E_n = \frac{n^2\pi^2\hbar^2}{2mL^2}$$
+1. Open the topic's folder in `posts`, choose **Add file → Upload files** and upload the photo there. Do this before you write the post.
+2. In the post, write `![Caption](photo.jpg)` on its own line, with the exact name of the photo.
 
-    Link a file: [my notes](files/Quantum%20mechanics/Quantum_strings.pdf)
-
-Put images in `posts` and show them with `![A plot](posts/plot.png)`. In links, write spaces as `%20`.
-
-The home page shows the three newest posts. A post in `posts/In progress` is left out of the site, but anyone can still read it in this repository.
+- The first photo is also the post's picture in the list. Several photos on lines next to each other become a gallery.
+- JPG, PNG, WebP and iPhone HEIC all work.
+- The site's copy of a photo is made smaller, and its hidden data, such as where it was taken, is removed. **The original you upload here keeps that data and is public**, so turn off location before you upload. Videos aren't cleaned at all.
 
 ## Change your name, intro or links
 
@@ -37,5 +40,5 @@ Edit `profile.json`. Links can start with `https://` or `mailto:`.
 ## Things to know
 
 - Everything here is public, including older versions of files you delete. Don't upload anything private, or book scans you have no right to share.
-- To preview on your computer: `python3 build.py`, then `python3 -m http.server -d _site`. This needs `poppler-utils`.
+- To preview on your computer: `python3 build.py`, then `python3 -m http.server -d _site`. This needs `poppler-utils`, `pillow` and `pillow-heif`.
 - `vendor` holds pdf.js, KaTeX, marked and DOMPurify, each with its license.
